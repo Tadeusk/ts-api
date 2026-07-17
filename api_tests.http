@@ -1,0 +1,46 @@
+### 1. Get all books (Should start with just The Hobbit)
+GET http://localhost:3000/api/books
+
+###
+
+### 2. Create a new book (Click send to add it)
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+    "id": 1,
+    "title": "The Fellowship of the Ring",
+    "author": "J.R.R. Tolkien"
+}
+
+###
+
+### 3. Get all books again (Should now show BOTH books)
+GET http://localhost:3000/api/books
+
+###
+
+### 4. Delete the first book (ID: 1)
+DELETE http://localhost:3000/api/books/5
+
+###
+
+### 5. Update Book 2 using PUT
+PUT http://localhost:3000/api/books/2
+Content-Type: application/json
+
+{
+    "title": "The Two Towers (Updated Edition)",
+    "author": "J.R.R. Tolkien"
+}
+
+###
+
+### 6. Search books using the POST fallback for QUERY
+POST http://localhost:3000/api/books/search
+Content-Type: application/json
+X-HTTP-Method-Override: QUERY
+
+{
+    "author": "J.R.R. Tolkien"
+}
